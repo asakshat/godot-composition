@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://byfyaaiquql4g"]
+
+[ext_resource type="PackedScene" uid="uid://cbd1fjlslesgm" path="res://Scenes/player.tscn" id="1_nsw6b"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mc4ff"]
+
+[node name="Demo" type="Node2D" unique_id=1915011845]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=686991751]
+modulate = Color(0.05882353, 1, 1, 0.49411765)
+offset_right = 1151.0
+offset_bottom = 649.0
+texture = SubResource("PlaceholderTexture2D_mc4ff")
+
+[node name="Player" parent="." unique_id=1516288481 instance=ExtResource("1_nsw6b")]
+position = Vector2(556, 265)
+scale = Vector2(0.6, 0.6)

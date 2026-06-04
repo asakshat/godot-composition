@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cbd1fjlslesgm"]
+
+[ext_resource type="Script" uid="uid://n8juaaebmogi" path="res://Scripts/player.gd" id="1_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://ccuidrj6pqa8h" path="res://icon.svg" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://drthscnbtu4bf" path="res://Scripts/Components/input_component.gd" id="3_vgqql"]
+[ext_resource type="Script" uid="uid://duy5ygss12ybv" path="res://Scripts/Components/movement_compoenent.gd" id="4_vgqql"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0iea"]
+size = Vector2(128, 127)
+
+[node name="Player" type="CharacterBody2D" unique_id=1516288481]
+script = ExtResource("1_6t5aa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1365180460]
+texture = ExtResource("1_v0iea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1746185438]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_v0iea")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1790093990]
+
+[node name="InputComponent" type="Node" parent="." unique_id=420432208]
+unique_name_in_owner = true
+script = ExtResource("3_vgqql")
+metadata/_custom_type_script = "uid://drthscnbtu4bf"
+
+[node name="TopDownMovementComponent" type="Node" parent="." unique_id=601889781 node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
+script = ExtResource("4_vgqql")
+body = NodePath("..")
+metadata/_custom_type_script = "uid://duy5ygss12ybv"
