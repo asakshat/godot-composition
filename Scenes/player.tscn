@@ -2,14 +2,17 @@
 
 [ext_resource type="Script" uid="uid://n8juaaebmogi" path="res://Scripts/player.gd" id="1_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://ccuidrj6pqa8h" path="res://icon.svg" id="1_v0iea"]
+[ext_resource type="Resource" uid="uid://byfq7l7rxi2ya" path="res://Data/Character/Player/player1_stats.tres" id="2_x3wgy"]
 [ext_resource type="Script" uid="uid://drthscnbtu4bf" path="res://Scripts/Components/input_component.gd" id="3_vgqql"]
-[ext_resource type="Script" uid="uid://duy5ygss12ybv" path="res://Scripts/Components/movement_compoenent.gd" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://duy5ygss12ybv" path="res://Scripts/Components/topdown_movement_component.gd" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://c2knnyee417ex" path="res://Scripts/Components/health_component.gd" id="5_fkybt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0iea"]
 size = Vector2(128, 127)
 
 [node name="Player" type="CharacterBody2D" unique_id=1516288481]
 script = ExtResource("1_6t5aa")
+stats = ExtResource("2_x3wgy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1365180460]
 texture = ExtResource("1_v0iea")
@@ -25,8 +28,14 @@ unique_name_in_owner = true
 script = ExtResource("3_vgqql")
 metadata/_custom_type_script = "uid://drthscnbtu4bf"
 
-[node name="TopDownMovementComponent" type="Node" parent="." unique_id=601889781 node_paths=PackedStringArray("body")]
+[node name="TopDownMovementComponent" type="Node" parent="." unique_id=601889781 node_paths=PackedStringArray("body", "sprite")]
 unique_name_in_owner = true
 script = ExtResource("4_vgqql")
 body = NodePath("..")
+sprite = NodePath("../Sprite2D")
 metadata/_custom_type_script = "uid://duy5ygss12ybv"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=779405532]
+unique_name_in_owner = true
+script = ExtResource("5_fkybt")
+metadata/_custom_type_script = "uid://c2knnyee417ex"
